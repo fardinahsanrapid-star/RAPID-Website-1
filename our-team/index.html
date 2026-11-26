@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <base href="../" />
+  <link rel="stylesheet" href="./css/tailwind.css">
+<link rel="stylesheet" href="./css/rapid-new-site-bridge.css">
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAPID Team</title>
+
+    <link rel="stylesheet" href="./css/our-team.css" />
+</head>
+
+<body data-page="team">
+  <div id="navbar-root"></div>
+
+  <main id="rapid-team-page" class="team-page">
+    <div class="team-page__top">
+      <h1 class="team-page__title">
+        <span class="title-dark">RAPID</span>
+        <span class="title-teal">Team</span>
+      </h1>
+
+      <div class="team-page__controls">
+        <div class="team-filters" role="group" aria-label="Team filters">
+          <button class="team-filter is-active" type="button" data-filter="all" data-label="All Members">
+            All Members
+          </button>
+          <button class="team-filter" type="button" data-filter="leadership" data-label="Leadership">
+            Leadership
+          </button>
+          <button class="team-filter" type="button" data-filter="fellows" data-label="Fellows & Advisors">
+            Fellows &amp; Advisors
+          </button>
+          <button class="team-filter" type="button" data-filter="research" data-label="Research">
+            Research
+          </button>
+          <button class="team-filter" type="button" data-filter="operations" data-label="Operations">
+            Operations
+          </button>
+        </div>
+
+        <label class="team-search-wrap" for="team-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.8-3.8"></path>
+          </svg>
+          <input type="search" id="team-search" class="team-search" placeholder="Search name or designation..."
+            autocomplete="off" />
+        </label>
+      </div>
+    </div>
+
+    <section id="team-grid" class="team-grid" aria-label="RAPID Team members"></section>
+
+    <div id="team-empty" class="team-empty" hidden>
+      No members found. Try another filter or search keyword.
+    </div>
+  </main>
+
+  <script defer src="./js/data.js"></script>
+  <script defer src="./js/navbar.js"></script>
+  <script defer src="./js/team-data.js"></script>
+  <script defer src="./js/our-team.js"></script>
+  <script defer src="./js/app.js"></script>
+
+  <!-- RAPID institutional footer: mounted automatically on every page -->
+  <script src="./footer.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,179 @@
+
+/* RAPID Projects — ETHOS-inspired motion + alternating two-sided project content */
+#rapid-projects-preview{background:#f4f5f2;min-height:100vh}
+#rapid-projects-preview .rapid-project-timeline-page{min-height:100vh;background:#f4f5f2;color:#203e65;overflow:hidden}
+#rapid-projects-preview .rapid-timeline-section{padding:30px 34px 100px}
+#rapid-projects-preview .rapid-timeline-list{position:relative;width:min(100%,1580px);margin:0 auto;padding:0 0 54px;isolation:isolate}
+/* Main continuous blue track */
+#rapid-projects-preview .rapid-timeline-list::before{content:"";position:absolute;z-index:0;top:0;bottom:0;left:50%;width:7px;transform:translateX(-50%);border-radius:99px;background:linear-gradient(180deg,#a9c8f7 0%,#7daaf1 48%,#a9c8f7 100%);box-shadow:0 0 10px rgba(94,145,226,.12),inset 0 0 2px rgba(255,255,255,.7)}
+/* Repeating travelling highlight, matching the light moving through the ETHOS line */
+#rapid-projects-preview .rapid-timeline-list::after{content:"";position:absolute;z-index:1;pointer-events:none;top:0;bottom:0;left:calc(50% - 6px);width:12px;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.08) 28%,rgba(255,255,255,.98) 50%,rgba(255,255,255,.08) 72%,rgba(255,255,255,0) 100%);background-size:100% 190px;background-repeat:repeat-y;animation:rapidTimelineLightFlow 3.25s linear infinite;mix-blend-mode:screen}
+#rapid-projects-preview .rapid-project-item{--node:#f0ad25;position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);align-items:stretch;min-height:252px;padding:0 0 12px;opacity:0;transform:translateY(34px)}
+#rapid-projects-preview .rapid-project-item:nth-child(4n+1){--node:#f0ad25;--node-ink:#bd5b00}
+#rapid-projects-preview .rapid-project-item:nth-child(4n+2){--node:#bd72f4;--node-ink:#8615d7}
+#rapid-projects-preview .rapid-project-item:nth-child(4n+3){--node:#5c9cff;--node-ink:#1d5bdc}
+#rapid-projects-preview .rapid-project-item:nth-child(4n+4){--node:#35b7a9;--node-ink:#087f73}
+#rapid-projects-preview .rapid-project-item.is-visible{animation:rapidProjectReveal .9s cubic-bezier(.2,.74,.2,1) var(--reveal-delay,0s) both}
+#rapid-projects-preview .rapid-project-item-left,#rapid-projects-preview .rapid-project-item-right{position:relative;min-width:0;display:flex;align-items:flex-start}
+#rapid-projects-preview .rapid-project-item.is-left .rapid-project-item-left{padding:24px 30px 0 0;text-align:right;justify-content:flex-end}
+#rapid-projects-preview .rapid-project-item.is-right .rapid-project-item-right{padding:24px 0 0 30px;text-align:left;justify-content:flex-start}
+#rapid-projects-preview .rapid-project-card{display:block;width:100%;max-width:700px;position:relative}
+#rapid-projects-preview .rapid-project-card h3{margin:0;color:#2849b5;font-size:24px;line-height:1.32;font-weight:450;letter-spacing:.035em}
+#rapid-projects-preview .rapid-project-card p{margin:18px 0 0;color:#17202b;font-size:18px;line-height:1.62;font-weight:400;padding:0 0 9px;border-bottom:1px solid rgba(117,139,168,.24)}
+#rapid-projects-preview .rapid-project-visual{width:100%;max-width:700px;height:78px;min-height:78px;margin-top:92px;background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(63,91,132,.12) 7px 8.3px);opacity:.88;position:relative;overflow:hidden}
+#rapid-projects-preview .rapid-project-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,245,242,.65),transparent 14%,transparent 86%,rgba(244,245,242,.65))}
+#rapid-projects-preview .rapid-project-axis{position:relative;display:flex;justify-content:center;align-items:flex-start;height:100%;padding-top:22px;z-index:4}
+#rapid-projects-preview .rapid-project-dot{position:relative;z-index:4;display:block;width:48px;height:48px;flex:0 0 48px;border-radius:50%;border:4px solid var(--node);background:#fff;box-sizing:border-box;box-shadow:0 0 16px color-mix(in srgb,var(--node) 38%,transparent),0 0 30px color-mix(in srgb,var(--node) 18%,transparent);transition:transform .45s ease,box-shadow .45s ease}
+#rapid-projects-preview .rapid-project-dot::before,#rapid-projects-preview .rapid-project-dot::after{content:"";position:absolute;border-radius:50%;pointer-events:none;border:2px solid color-mix(in srgb,var(--node) 72%,white)}
+#rapid-projects-preview .rapid-project-dot::before{inset:-9px;opacity:.48;animation:rapidProjectPulse 3.1s ease-out infinite}
+#rapid-projects-preview .rapid-project-dot::after{inset:-17px;opacity:.25;animation:rapidProjectPulse 3.1s ease-out infinite .85s}
+#rapid-projects-preview .rapid-project-item:nth-child(2n) .rapid-project-dot::before{animation-delay:.45s}
+#rapid-projects-preview .rapid-project-item:nth-child(3n) .rapid-project-dot::after{animation-delay:1.25s}
+#rapid-projects-preview .rapid-project-item.is-visible .rapid-project-dot{transform:scale(1)}
+#rapid-projects-preview .rapid-project-item.is-left .rapid-project-item-left::after,#rapid-projects-preview .rapid-project-item.is-right .rapid-project-item-right::before{content:"";position:absolute;top:46px;width:42px;height:5px;background:linear-gradient(90deg,#b7ccef,#e7eef9);transform:translateY(-50%);border-radius:99px;z-index:3}
+#rapid-projects-preview .rapid-project-item.is-left .rapid-project-item-left::after{right:-5px}
+#rapid-projects-preview .rapid-project-item.is-right .rapid-project-item-right::before{left:-5px}
+@keyframes rapidProjectReveal{0%{opacity:0;transform:translateY(34px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes rapidProjectPulse{0%{transform:scale(.86);opacity:.58}72%{transform:scale(1.22);opacity:.12}100%{transform:scale(1.34);opacity:0}}
+@keyframes rapidTimelineLightFlow{0%{background-position:0 0}100%{background-position:0 190px}}
+@media (max-width: 1024px){
+  #rapid-projects-preview .rapid-timeline-section{padding:24px 20px 76px}
+  #rapid-projects-preview .rapid-project-item{grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);min-height:230px}
+  #rapid-projects-preview .rapid-project-dot{width:42px;height:42px;flex-basis:42px}
+  #rapid-projects-preview .rapid-project-card h3{font-size:20px}
+  #rapid-projects-preview .rapid-project-card p{font-size:16px}
+  #rapid-projects-preview .rapid-project-visual{height:66px;min-height:66px;margin-top:82px}
+}
+@media (max-width: 700px){
+  #rapid-projects-preview .rapid-timeline-section{padding:20px 16px 60px}
+  #rapid-projects-preview .rapid-timeline-list::before{left:24px;transform:none;width:6px}
+  #rapid-projects-preview .rapid-timeline-list::after{left:21px;transform:none;width:12px}
+  #rapid-projects-preview .rapid-project-item{grid-template-columns:52px minmax(0,1fr);gap:12px;min-height:auto;padding:0 0 34px}
+  #rapid-projects-preview .rapid-project-axis{grid-column:1;grid-row:1;justify-content:flex-start;align-items:flex-start;padding-top:2px}
+  #rapid-projects-preview .rapid-project-dot{width:42px;height:42px;flex-basis:42px}
+  #rapid-projects-preview .rapid-project-item-left,#rapid-projects-preview .rapid-project-item-right{grid-column:2;grid-row:1;padding:0!important;text-align:left!important;justify-content:flex-start!important}
+  #rapid-projects-preview .rapid-project-item.is-left .rapid-project-item-left:empty,#rapid-projects-preview .rapid-project-item.is-right .rapid-project-item-left:empty,#rapid-projects-preview .rapid-project-item.is-left .rapid-project-item-right:empty,#rapid-projects-preview .rapid-project-item.is-right .rapid-project-item-right:empty{display:none}
+  #rapid-projects-preview .rapid-project-visual{display:none}
+  #rapid-projects-preview .rapid-project-item.is-left .rapid-project-item-left::after,#rapid-projects-preview .rapid-project-item.is-right .rapid-project-item-right::before{display:none}
+  #rapid-projects-preview .rapid-project-card h3{font-size:18px;line-height:1.42}
+  #rapid-projects-preview .rapid-project-card p{font-size:14px;line-height:1.55;margin-top:10px}
+}
+@media (prefers-reduced-motion: reduce){#rapid-projects-preview .rapid-project-item,#rapid-projects-preview .rapid-project-dot::before,#rapid-projects-preview .rapid-project-dot::after,#rapid-projects-preview .rapid-timeline-list::after{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
+
+
+/* RAPID Project page: styling derived from the user's video reference.
+   Preserve the existing two-sided alternating project layout and content.
+   The vertical line remains fixed. Nodes are compact, no text/dashes/orbits. */
+#rapid-projects-preview {background:#f1f5f9!important}
+#rapid-projects-preview .rapid-project-timeline-page {
+  background-color:#f1f5f9!important;
+  background-image:
+   linear-gradient(rgba(111,137,160,.016) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(111,137,160,.016) 1px,transparent 1px)!important;
+  background-size:44px 44px!important;
+}
+#rapid-projects-preview .rapid-timeline-section {background:transparent!important}
+/* Static, uninterrupted teal line. */
+#rapid-projects-preview .rapid-timeline-list::before {
+  z-index:0;width:5px!important;
+  background:#119ea9!important;
+  box-shadow:0 0 10px rgba(17,158,169,.09)!important;
+}
+#rapid-projects-preview .rapid-timeline-list::after {display:none!important;content:none!important;animation:none!important}
+/* Small dark-blue core and crisp cyan border. No text inside. */
+#rapid-projects-preview .rapid-project-dot {
+  position:relative!important;
+  z-index:4!important;
+  width:38px!important;height:38px!important;flex:0 0 38px!important;
+  border:4px solid #0798db!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle at 35% 25%,#176eac 0%,#0a4f83 53%,#063a65 100%)!important;
+  box-shadow:0 0 0 3px rgba(91,215,238,.23),0 0 14px rgba(15,155,213,.20)!important;
+  color:transparent!important;font-size:0!important;
+  transform:none!important;
+  animation:none!important;
+  transition:border-color .22s ease,box-shadow .22s ease!important;
+}
+/* Video-matched breathing halo: gentle growth and fade; never rotate. */
+#rapid-projects-preview .rapid-project-dot::before,
+#rapid-projects-preview .rapid-project-dot::after {
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  pointer-events:none!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  animation:rapidVideoCircleBreath 2.05s cubic-bezier(.22,.52,.44,.96) infinite!important;
+  transform-origin:center!important;
+  opacity:0;
+}
+#rapid-projects-preview .rapid-project-dot::before {
+  inset:-8px!important;
+  border:2px solid rgba(31,189,226,.60)!important;
+  animation-delay:0s!important;
+}
+#rapid-projects-preview .rapid-project-dot::after {
+  inset:-14px!important;
+  border:1.5px solid rgba(57,194,228,.37)!important;
+  animation-delay:.48s!important;
+}
+#rapid-projects-preview .rapid-project-item:nth-child(2n) .rapid-project-dot::before,
+#rapid-projects-preview .rapid-project-item:nth-child(3n) .rapid-project-dot::after {animation-delay:.12s!important}
+#rapid-projects-preview .rapid-project-item.is-visible .rapid-project-dot {
+  transform:none!important;
+}
+@keyframes rapidVideoCircleBreath {
+  0%{transform:scale(.86);opacity:.36}
+  42%{transform:scale(1.025);opacity:.55}
+  80%{transform:scale(1.13);opacity:.12}
+  100%{transform:scale(1.18);opacity:0}
+}
+@media(max-width:1024px){
+  #rapid-projects-preview .rapid-project-dot {width:36px!important;height:36px!important;flex-basis:36px!important}
+  #rapid-projects-preview .rapid-project-timeline-page{background-size:38px 38px!important}
+}
+@media(max-width:700px){
+  #rapid-projects-preview .rapid-project-dot {width:32px!important;height:32px!important;flex-basis:32px!important;border-width:3px!important}
+  #rapid-projects-preview .rapid-project-dot::before{inset:-6px!important}
+  #rapid-projects-preview .rapid-project-dot::after{inset:-10px!important}
+  #rapid-projects-preview .rapid-project-timeline-page{background-size:30px 30px!important}
+  #rapid-projects-preview .rapid-timeline-list::before{left:24px!important;transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #rapid-projects-preview .rapid-project-dot::before,
+  #rapid-projects-preview .rapid-project-dot::after{animation:none!important;opacity:.15!important;transform:none!important}
+}
+
+
+/* Keep the existing alternating research-project layout, static rail and soft pulse.
+   Compact vertical rhythm: roughly four projects are visible at once; the list remains continuous. */
+#rapid-projects-preview .rapid-timeline-section {padding-top:20px !important; padding-bottom:36px !important;}
+#rapid-projects-preview .rapid-timeline-list {padding-bottom:12px !important;}
+#rapid-projects-preview .rapid-project-item {min-height:174px !important; padding-bottom:6px !important;}
+#rapid-projects-preview .rapid-project-dot {
+  width:32px !important;height:32px !important;flex:0 0 32px !important;
+  border-width:3px !important;
+  box-shadow:0 0 0 2px rgba(91,215,238,.20),0 0 10px rgba(15,155,213,.17) !important;
+}
+#rapid-projects-preview .rapid-project-dot::before {inset:-7px !important;border-width:2px !important;}
+#rapid-projects-preview .rapid-project-dot::after {inset:-12px !important;border-width:1.5px !important;}
+/* Side connector is fully outside text columns, not over the last characters. */
+#rapid-projects-preview .rapid-project-item.is-left .rapid-project-item-left::after {
+  width:16px !important;right:-20px !important;top:38px !important;height:3px !important;
+}
+#rapid-projects-preview .rapid-project-item.is-right .rapid-project-item-right::before {
+  width:16px !important;left:-20px !important;top:38px !important;height:3px !important;
+}
+#rapid-projects-preview .rapid-project-visual {margin-top:70px !important;height:60px !important;min-height:60px !important;}
+@media(max-width:1024px){
+  #rapid-projects-preview .rapid-project-item{min-height:188px !important;}
+  #rapid-projects-preview .rapid-project-dot {width:30px !important;height:30px !important;flex-basis:30px !important;}
+  #rapid-projects-preview .rapid-project-item.is-left .rapid-project-item-left::after{right:-16px !important;width:12px !important;}
+  #rapid-projects-preview .rapid-project-item.is-right .rapid-project-item-right::before{left:-16px !important;width:12px !important;}
+}
+@media(max-width:700px){
+  #rapid-projects-preview .rapid-project-item{min-height:0 !important;padding-bottom:22px !important;}
+  #rapid-projects-preview .rapid-project-dot {width:28px !important;height:28px !important;flex-basis:28px !important;border-width:3px !important;}
+  #rapid-projects-preview .rapid-project-dot::before {inset:-5px !important;}
+  #rapid-projects-preview .rapid-project-dot::after {inset:-9px !important;}
+}
